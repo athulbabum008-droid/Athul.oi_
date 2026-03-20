@@ -1,0 +1,12 @@
+*~
+*.custom.*
+*.DS_Store
+*.log
+/_backend/config.php
+/_backend/vendor/
+/_data/
+/_lang/en/
+/.vagrant/
+/node_modules/
+/scripts/
+/styles/

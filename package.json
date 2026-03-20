@@ -1,0 +1,57 @@
+{
+  "name": "mvp",
+  "type": "module",
+  "version": "0.4.0",
+  "engines": {
+    "node": ">=18.17.1"
+  },
+  "description": "The elementary.io Website http://elementary.io",
+  "dependencies": {
+    "@babel/preset-env": "^7.29.0",
+    "babel-loader": "^10.1.1",
+    "core-js": "^3.48.0",
+    "cssnano": "^7.1.3",
+    "glob": "^13.0.6",
+    "gulp": "^4.0.2",
+    "gulp-cached": "^1.1.1",
+    "gulp-changed": "^5.0.4",
+    "gulp-imagemin": "^9.2.0",
+    "gulp-postcss": "^10.0.0",
+    "gulp-rename": "^2.1.0",
+    "gulp-rev": "^12.0.0",
+    "postcss-preset-env": "^11.2.0",
+    "scriptjs": "^2.5.9",
+    "webpack": "^5.105.4",
+    "webpack-manifest-plugin": "^6.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-n": "^16.6.2",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^6.6.0",
+    "stylelint": "^16.26.1",
+    "stylelint-config-recommended": "^17.0.0"
+  },
+  "scripts": {
+    "install:submodule": "git submodule init && git submodule update --force --rebase",
+    "install:composer": "cd _backend && composer install",
+    "postinstall": "npm run install:composer",
+    "lint": "sh _tests/css.sh && sh _tests/javascript.sh && sh _tests/php.sh",
+    "build": "gulp",
+    "build:images": "gulp images:rebuild",
+    "start": "php -S 0.0.0.0:8000 router.php",
+    "watch": "gulp watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elementary/website.git"
+  },
+  "author": "elementary",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/elementary/website/issues"
+  },
+  "homepage": "https://github.com/elementary/website#readme"
+}
